@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mark Boles — Author</title>
+<style>
+  :root {
+    --navy: #0d1526;
+    --navy-2: #16233d;
+    --gold: #d8b666;
+    --cream: #f2ead8;
+    --ink: #1c1a17;
+    --paper: #faf7f1;
+    --muted: #6b6252;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, "Times New Roman", serif; background: var(--paper); color: var(--ink); line-height: 1.6; }
+  a { color: inherit; }
+
+  /* draft banner */
+  .draft-banner { background: #7a1f1f; color: #fff; text-align: center; font-family: Arial, sans-serif; font-size: 13px; letter-spacing: 1px; padding: 8px 12px; text-transform: uppercase; }
+
+  /* nav — same format as Pam's */
+  nav.topnav { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; padding: 14px 28px; background: var(--navy); color: var(--cream); }
+  nav.topnav .brand { font-size: 20px; letter-spacing: 3px; text-transform: uppercase; }
+  nav.topnav .brand em { color: var(--gold); font-style: normal; }
+  nav.topnav .links a { margin-left: 22px; text-decoration: none; font-size: 15px; letter-spacing: 1px; }
+  nav.topnav .links a:hover { color: var(--gold); }
+
+  /* hero */
+  header.hero { background: radial-gradient(ellipse at 30% 20%, #24365c 0%, var(--navy) 55%, #070d1a 100%); color: var(--cream); text-align: center; padding: 90px 24px 80px; }
+  header.hero h1 { font-size: clamp(40px, 7vw, 72px); font-weight: normal; letter-spacing: 2px; }
+  header.hero h1 em { color: var(--gold); font-style: italic; }
+  header.hero .hero-copy { max-width: 640px; margin: 22px auto 0; font-size: 19px; font-style: italic; color: #d9d2c0; }
+  header.hero .hero-motto { margin-top: 20px; font-size: 21px; font-style: italic; letter-spacing: 1px; color: var(--gold); }
+  header.hero .hero-signoff { margin-top: 30px; font-size: 15px; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); }
+  .placeholder { outline: 2px dashed #c9a227; outline-offset: 4px; }
+  .ph-note { display: block; font-family: Arial, sans-serif; font-style: normal; font-size: 11px; letter-spacing: 1px; color: #c9a227; text-transform: uppercase; margin-top: 6px; }
+
+  /* intro statement */
+  section.series-intro { text-align: center; padding: 70px 24px 10px; }
+  section.series-intro h2 { font-size: clamp(26px, 4vw, 38px); font-weight: normal; line-height: 1.35; }
+  section.series-intro h2 span { color: #8a6d2f; font-style: italic; }
+  section.series-intro p { max-width: 620px; margin: 16px auto 0; color: var(--muted); }
+
+  /* books */
+  section.books { max-width: 1020px; margin: 0 auto; padding: 40px 24px 20px; }
+  article.book { display: flex; gap: 42px; padding: 44px 0; border-bottom: 1px solid #e3dcc9; align-items: flex-start; }
+  article.book:last-child { border-bottom: none; }
+  article.book .cover { flex: 0 0 250px; }
+  article.book .cover img { width: 100%; display: block; box-shadow: 0 14px 34px rgba(13, 21, 38, 0.35); }
+  .book-cover-wrap { position: relative; overflow: hidden; box-shadow: 0 14px 34px rgba(13, 21, 38, 0.35); }
+  .book-cover-wrap img { box-shadow: none !important; }
+  article.book .book-body h3 { font-size: 30px; font-weight: normal; line-height: 1.25; }
+  article.book .book-body h3 span { display: block; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #8a6d2f; margin-bottom: 8px; }
+  article.book .book-body p { margin-top: 14px; font-size: 16.5px; }
+  article.book .book-body p.lede { font-size: 18.5px; font-weight: bold; }
+  .buy-amazon { display: inline-block; margin-top: 24px; background: var(--navy); color: var(--cream); text-decoration: none; padding: 12px 26px; font-size: 15px; letter-spacing: 1px; border: 1px solid var(--navy); }
+  .buy-amazon.disabled { background: transparent; color: var(--muted); border: 1px dashed #b6ab90; cursor: default; }
+  @media (max-width: 720px) { article.book { flex-direction: column; align-items: center; } article.book .cover { flex-basis: 210px; width: 210px; } }
+
+  /* other works */
+  section.other-works { background: var(--navy-2); color: var(--cream); margin-top: 40px; }
+  section.other-works .inner { max-width: 1020px; margin: 0 auto; padding: 60px 24px; display: flex; gap: 42px; align-items: center; }
+  section.other-works img { width: 210px; box-shadow: 0 14px 34px rgba(0,0,0,0.5); }
+  .cc-cover-wrap { position: relative; display: inline-block; flex: 0 0 auto; overflow: hidden; box-shadow: 0 14px 34px rgba(0,0,0,0.5); }
+  .cc-cover-wrap img { display: block; box-shadow: none; }
+  .uc-banner { position: absolute; top: 50%; left: 50%; width: 145%; transform: translate(-50%, -50%) rotate(-18deg); background: #b3001b; color: #fff; text-align: center; font-family: Arial, sans-serif; font-weight: bold; font-size: 13px; letter-spacing: 2px; padding: 8px 0; text-transform: uppercase; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,0.55); animation: uc-flicker 1.8s infinite; }
+  @keyframes uc-flicker {
+    0%, 100% { opacity: 1; }
+    7% { opacity: 0.35; }
+    9% { opacity: 1; }
+    21% { opacity: 0.55; }
+    23% { opacity: 1; }
+    45% { opacity: 0.8; }
+    47% { opacity: 1; }
+    68% { opacity: 0.3; }
+    70% { opacity: 1; }
+    84% { opacity: 0.65; }
+    86% { opacity: 1; }
+  }
+  section.other-works h2 { font-size: 32px; font-weight: normal; }
+  section.other-works h2 span { display: block; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
+  section.other-works p { margin-top: 12px; color: #d9d2c0; max-width: 560px; }
+  @media (max-width: 720px) { section.other-works .inner { flex-direction: column; text-align: center; } }
+
+  /* about */
+  section.about-author { max-width: 1020px; margin: 0 auto; padding: 70px 24px; display: flex; gap: 42px; align-items: flex-start; }
+  .photo-slot { flex: 0 0 250px; }
+  .photo-slot img { width: 100%; display: block; box-shadow: 0 14px 34px rgba(13, 21, 38, 0.35); }
+  section.about-author h2 { font-size: 34px; font-weight: normal; }
+  section.about-author h2 span { color: #8a6d2f; font-style: italic; }
+  section.about-author p { margin-top: 14px; }
+  @media (max-width: 720px) { section.about-author { flex-direction: column; align-items: center; } }
+
+  /* reader list */
+  section.reader-list { background: #efe8d8; text-align: center; padding: 64px 24px; }
+  section.reader-list h2 { font-size: 30px; font-weight: normal; }
+  section.reader-list h2 span { display: block; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #8a6d2f; margin-bottom: 8px; }
+  section.reader-list p { max-width: 520px; margin: 12px auto 0; color: var(--muted); }
+
+  footer { background: var(--navy); color: #a99f88; text-align: center; padding: 28px 20px; font-size: 14px; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+
+
+<nav class="topnav">
+  <div class="brand">Mark <em>Boles</em></div>
+  <div class="links">
+    <a href="#books">Books</a>
+    <a href="#about">About</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <h1>Mark <em>Boles</em></h1>
+  <p class="hero-motto">Nobody outruns the Outlaw.</p>
+  <p class="hero-signoff">Author</p>
+</header>
+
+<section class="series-intro">
+  <h2>Every champion has a front row.<br /><span>His had a promise in it.</span></h2>
+</section>
+
+<section class="books" id="books">
+  <article class="book">
+    <div class="cover"><img src="assets/book-1.jpg" alt="The Woman in the Front Row — cover by Paul Vienneau" /></div>
+    <div class="book-body">
+      <h3><span>Available Now</span>The Woman in the Front Row</h3>
+      <p class="lede">Before every match, the toughest man in Blackwater Ridge looks for one seat.</p>
+      <p>Jackson Reed was five months old when his mother gave him up — and his grandmother took him in and made him her whole world. Beth Reed was the first person who ever believed in him out loud.</p>
+      <p>She took him to his first wrestling show. Front row. Close enough to touch the ring. And a nine-year-old boy made her a promise: &ldquo;I&rsquo;m going to be in that ring someday, Grandma. And you can watch me from the front row.&rdquo;</p>
+      <p>He kept it. Championships. Sold-out halls. Thousands of fans chanting for &ldquo;The Outlaw&rdquo; Cash Maverick.</p>
+      <p>The ring gave him everything he ever dreamed of. It never gave him anyone to come home to.</p>
+      <p>So in every town, in every arena, before the bell — his eyes go to the front row. To one seat.</p>
+      <p>Because everybody has one person whose belief carried them further than talent ever could. And a promise made to that person doesn&rsquo;t let go.</p>
+      <p><em>The Woman in the Front Row</em> is the story of the woman who believed first, the fighting man she raised, and the one seat that matters more than the whole arena.</p>
+      <a class="buy-amazon" href="https://www.amazon.ca/dp/B0HJNGQTB7">Buy the Kindle ebook on Amazon</a>
+      <a class="buy-amazon" href="https://www.amazon.ca/dp/B0HT5HF69T">Buy the Paperback on Amazon</a>
+      <a class="buy-amazon" href="https://www.amazon.com/dp/B0HT5JW7WB">Buy the Hardcover on Amazon</a>
+    </div>
+  </article>
+
+  <article class="book">
+    <div class="cover"><div class="book-cover-wrap"><img src="assets/unlucky-seven.jpg" alt="The Unlucky Seven by Mark Boles — cover" /><div class="uc-banner">Under Construction</div></div></div>
+    <div class="book-body">
+      <h3><span>In the Works</span>The Unlucky Seven</h3>
+      <p>Mark&rsquo;s next novel — on the table now, and being written.</p>
+      <p><em>Coming soon.</em></p>
+    </div>
+  </article>
+</section>
+
+<section class="other-works">
+  <div class="inner">
+    <div class="cc-cover-wrap"><img src="assets/cold-case.jpg" alt="Cold Case: Locke &amp; Doyle — cover" /><div class="uc-banner">Under Construction</div></div>
+    <div>
+      <h2><span>A standalone novel</span>Cold Case: Locke &amp; Doyle</h2>
+      <p>A collaboration with author P. D. Prowse. Two rookie detectives. A thirty-year-old case. And the retired Mountie helping them — who knows more than he&rsquo;s saying.</p>
+      <p><em>Coming soon.</em></p>
+    </div>
+  </div>
+</section>
+
+<section class="about-author" id="about">
+  <div class="photo-slot"><img src="assets/mark-profile.jpg" alt="Mark Boles — author and former professional wrestler" /></div>
+  <div>
+    <h2>About <span>Mark Boles</span></h2>
+    <p>Mark Boles grew up in Apohaqui, New Brunswick, with his parents and younger brother. Mark and his grandmother had a very special relationship, which inspired him to write <em>The Woman in the Front Row</em>.</p>
+    <p>Mark was trained by Atlantic Canada legend Emile Dupree. He furthered his wrestling training by becoming a Bodyslammers trainee under the tutelage of Wayne Cryderman. Mark has been a professional wrestler for 20 years and has traveled to Mexico and the United States, and he currently wrestles in Atlantic Canada. He also received two tryouts for World Wrestling Entertainment. Today, he works as a Red Seal Mason and has recently embraced his love of writing.</p>
+  </div>
+</section>
+
+<</footer>
+
+</body>
+</html>
