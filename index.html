@@ -100,6 +100,18 @@
   section.reader-list h2 span { display: block; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #8a6d2f; margin-bottom: 8px; }
   section.reader-list p { max-width: 520px; margin: 12px auto 0; color: var(--muted); }
 
+  /* recommended authors */
+  section.recommended { background: #efe8d8; text-align: center; padding: 64px 24px; }
+  section.recommended h2 { font-size: 30px; font-weight: normal; }
+  section.recommended h2 span { display: block; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #8a6d2f; margin-bottom: 8px; }
+  section.recommended p { max-width: 520px; margin: 12px auto 0; color: var(--muted); }
+  section.recommended ul.author-list { list-style: none; max-width: 620px; margin: 28px auto 0; }
+  section.recommended ul.author-list li { padding: 16px 0; border-top: 1px solid #ddd2b8; }
+  section.recommended ul.author-list li:first-child { border-top: none; }
+  section.recommended ul.author-list a { font-size: 20px; text-decoration: none; border-bottom: 1px solid var(--gold); }
+  section.recommended ul.author-list a:hover { color: #8a6d2f; }
+  section.recommended ul.author-list .author-note { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); }
+
   footer { background: var(--navy); color: #a99f88; text-align: center; padding: 28px 20px; font-size: 14px; letter-spacing: 1px; }
 </style>
 </head>
@@ -111,6 +123,7 @@
   <div class="links">
     <a href="#books">Books</a>
     <a href="#about">About</a>
+    <a href="#recommended">Recommended</a>
   </div>
 </nav>
 
@@ -173,7 +186,15 @@
   </div>
 </section>
 
-<</footer>
+<section class="recommended" id="recommended">
+  <h2><span>Fellow Authors</span>Authors I Recommend</h2>
+  <p>Good books by good people. My list is growing &mdash; more names coming soon.</p>
+  <ul class="author-list">
+    <!-- Pam's entry goes here when her link arrives: her name, a one-line note, and her website link. -->
+  </ul>
+</section>
+
+</footer>
 
 </body>
 </html>
