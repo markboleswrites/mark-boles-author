@@ -112,7 +112,17 @@
   section.recommended ul.author-list a:hover { color: #8a6d2f; }
   section.recommended ul.author-list .author-note { display: block; margin-top: 4px; font-size: 15px; color: var(--muted); }
 
+  /* reader quotes */
+  section.reader-quotes { background: #efe8d8; text-align: center; padding: 64px 24px; }
+  section.reader-quotes h2 { font-size: 30px; font-weight: normal; }
+  section.reader-quotes h2 span { display: block; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; color: #8a6d2f; margin-bottom: 8px; }
+  section.reader-quotes ul.quote-list { list-style: none; max-width: 680px; margin: 28px auto 0; }
+  section.reader-quotes ul.quote-list li { padding: 18px 0; border-top: 1px solid #ddd2b8; font-style: italic; font-size: 17px; }
+  section.reader-quotes ul.quote-list li:first-child { border-top: none; }
+  section.reader-quotes .quote-name { display: block; margin-top: 6px; font-style: normal; font-size: 14px; letter-spacing: 1px; color: var(--muted); }
+
   footer { background: var(--navy); color: #a99f88; text-align: center; padding: 28px 20px; font-size: 14px; letter-spacing: 1px; }
+  footer a { color: var(--gold); text-decoration: none; border-bottom: 1px solid var(--gold); }
 </style>
 </head>
 <body>
@@ -153,6 +163,7 @@
       <a class="buy-amazon" href="https://www.amazon.ca/dp/B0HJNGQTB7">Buy the Kindle ebook on Amazon</a>
       <a class="buy-amazon" href="https://www.amazon.ca/dp/B0HT5HF69T">Buy the Paperback on Amazon</a>
       <a class="buy-amazon" href="https://www.amazon.com/dp/B0HT5JW7WB">Buy the Hardcover on Amazon</a>
+      <p><em>Audiobook coming soon.</em></p>
     </div>
   </article>
 
@@ -164,6 +175,17 @@
       <p><em>Coming soon.</em></p>
     </div>
   </article>
+</section>
+
+<section class="reader-quotes">
+  <h2><span>The Woman in the Front Row</span>What Readers Are Saying</h2>
+  <ul class="quote-list">
+    <li>&ldquo;This was a great book. It was easy to follow, the story flowed well, and the only problem I found was that the book wasn&rsquo;t long enough. I just wanted to keep reading.&rdquo;<span class="quote-name">— Pansy Prowse, beta reader</span></li>
+    <li>&ldquo;This book was really heartfelt, it pulled on my heart strings, because Beth was written the way all amazing grandmother&rsquo;s should be portrayed. The story could be longer but it was a great read and I loved every chapter.&rdquo;<span class="quote-name">— Katherine Joy, beta reader</span></li>
+    <li>&ldquo;A great heartfelt story with many layers that will touch the soul of any reader.&rdquo;<span class="quote-name">— Pamela Hallatt, beta reader</span></li>
+    <li>&ldquo;It was a good book, a great read and great characters. Cant wait for the finished copy.&rdquo;<span class="quote-name">— Edna Newbury, beta reader</span></li>
+    <li>&ldquo;This book is a wonderful story full of love, laughter and life lessons. The storyline flows perfectly from chapter to chapter, and from storyline to storyline. It made me laugh and cry, and kept me wanting more.&rdquo;<span class="quote-name">— Pam Prowse, editor / beta reader</span></li>
+  </ul>
 </section>
 
 <section class="other-works">
@@ -178,7 +200,7 @@
 </section>
 
 <section class="about-author" id="about">
-  <div class="photo-slot"><img src="assets/mark-profile.jpg" alt="Mark Boles — author and former professional wrestler" /></div>
+  <div class="photo-slot"><img src="assets/mark-profile.jpg" alt="Mark Boles — author and professional wrestler" /></div>
   <div>
     <h2>About <span>Mark Boles</span></h2>
     <p>Mark Boles grew up in Apohaqui, New Brunswick, with his parents and younger brother. Mark and his grandmother had a very special relationship, which inspired him to write <em>The Woman in the Front Row</em>.</p>
@@ -194,6 +216,8 @@
   </ul>
 </section>
 
+<footer>
+  <p>&copy; 2026 Mark Boles &middot; <a href="https://www.amazon.com/author/mark.boles_canadiannb">Mark Boles on Amazon</a></p>
 </footer>
 
 <script data-goatcounter="https://markboles.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
